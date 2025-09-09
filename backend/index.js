@@ -188,7 +188,7 @@ app.use("/auth", authRoutes);
 //   res.send("done!"); 
 // });
 
-app.get('/allHolding',async(req,res)=>{
+app.get('/allHoldings',async(req,res)=>{
   
     let allHolding=await HoldingModel.find({});
     res.json(allHolding);

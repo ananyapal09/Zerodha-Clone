@@ -1,32 +1,35 @@
-// import React from "react";
 
-// import Dashboard from "./Dashboard";
-// import TopBar from "./TopBar";
-
-// const Home = () => {
-//   return (
-//     <> <h1 style={{ color: "black" }}>Hello</h1> {/* TEMP TEST */}
-//       <TopBar />
-//       <Dashboard />
-//     </>
-//   );
-// };
-
-// export default Home;
-
-// src/components/Home.js
 import React from "react";
+import { Routes, Route } from "react-router-dom";
 import TopBar from "./TopBar";
-import Dashboard from "./Dashboard";
+import WatchList from "./WatchList";
+import Orders from "./Orders";
+import Holdings from "./Holdings";
+import Summary from "./Summary";
+import Positions from "./Positions";
+import Funds from "./Funds";
+import Apps from "./Apps";
 
 const Home = () => {
   return (
     <>
-      <TopBar/>
-      <Dashboard/>
-      
+      <TopBar />
+      <div style={{ display: "flex" }}>
+        <WatchList />
+        <div style={{ padding: "20px", width: "100%" }}>
+          <Routes>
+            <Route path="/" element={<Summary />} />
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/holdings" element={<Holdings />} />
+            <Route path="/positions" element={<Positions />} />
+            <Route path="/funds" element={<Funds />} />
+            <Route path="/apps" element={<Apps />} />
+          </Routes>
+        </div>
+      </div>
     </>
   );
 };
 
 export default Home;
+

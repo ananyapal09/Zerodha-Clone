@@ -1,29 +1,33 @@
-import React, { useState, createContext } from "react";
+import React, { useState } from "react";
 import BuyActionWindow from "./BuyActionWindow";
 
-// ✅ Export this as a named export
-export const GeneralContext = createContext({
-  openBuyWindow: () => {},
+export const GeneralContext = React.createContext({
+  openBuyWindow: (uid) => {},
   closeBuyWindow: () => {},
 });
 
-export const GeneralContextProvider = ({ children }) => {
+export const GeneralContextProvider = (props) => {
   const [isBuyWindowOpen, setIsBuyWindowOpen] = useState(false);
   const [selectedStockUID, setSelectedStockUID] = useState("");
 
-  const openBuyWindow = (uid) => {
+  const handleOpenBuyWindow = (uid) => {
     setIsBuyWindowOpen(true);
     setSelectedStockUID(uid);
   };
 
-  const closeBuyWindow = () => {
+  const handleCloseBuyWindow = () => {
     setIsBuyWindowOpen(false);
     setSelectedStockUID("");
   };
 
   return (
-    <GeneralContext.Provider value={{ openBuyWindow, closeBuyWindow }}>
-      {children}
+    <GeneralContext.Provider
+      value={{
+        openBuyWindow: handleOpenBuyWindow,
+        closeBuyWindow: handleCloseBuyWindow,
+      }}
+    >
+      {props.children}
       {isBuyWindowOpen && <BuyActionWindow uid={selectedStockUID} />}
     </GeneralContext.Provider>
   );
